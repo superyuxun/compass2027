@@ -1,7 +1,7 @@
 // Things you can change without touching any other code.
 // This file is public: no passwords, private links or people's names.
 
-export const repoUrl = 'https://github.com/YOUR-ORG/YOUR-REPO'
+export const repoUrl = 'https://github.com/superyuxun/compass2027'
 
 export const links = [
   { label: 'House guide (placeholder)', url: 'https://example.com/guide' },

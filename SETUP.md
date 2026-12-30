@@ -30,11 +30,11 @@ set but `SESSION_SECRET` is missing or too short, nobody can sign in.
 ## 1. GitHub
 
 1. Create an empty **public** repository. Don't add a README.
-2. Replace `YOUR-ORG/YOUR-REPO` in `public/config.js` and `README.md`, and commit.
+2. Put the repo's address in `public/config.js` and `README.md`, and commit.
 3. Push:
 
    ```bash
-   git remote add origin https://github.com/YOUR-ORG/YOUR-REPO.git
+   git remote add origin https://github.com/superyuxun/compass2027.git
    git push -u origin main
    ```
 
@@ -45,8 +45,9 @@ set but `SESSION_SECRET` is missing or too short, nobody can sign in.
 
 ## 2. Netlify
 
-1. **Add new project > Import an existing project > GitHub**, and pick the repo. The settings come from
-   `netlify.toml`. Deploy. You should see the board with "Sample data" labels.
+1. **Add new project > Import a Git repository > GitHub**, and pick the repo. The settings come from
+   `netlify.toml`. Press **Publish**. You should see the board with "Sample data" labels. Some Netlify
+   teams start projects as private: if a private window asks for a Netlify login, make the project public.
 2. **Domain management > Add a domain**: `board.compassfellowship.app`. If Netlify doesn't manage the
    domain's DNS, add the CNAME record it shows you at your DNS provider. Wait for HTTPS to be ready.
 3. **Project configuration > Developer settings > Continuous deployment > Untrusted deploys policy**:

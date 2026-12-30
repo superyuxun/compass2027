@@ -8,7 +8,7 @@ your phone (`/`). It belongs to the residents: change it.
 You need [Node.js](https://nodejs.org) 22.12 or newer, and git.
 
 ```bash
-git clone https://github.com/YOUR-ORG/YOUR-REPO.git compass-board
+git clone https://github.com/superyuxun/compass2027.git compass-board
 cd compass-board
 npm run dev
 ```
