@@ -114,6 +114,7 @@ network. The passcode is needed again after 30 days.
 ## Later
 
 - **Sign everyone out:** change `BOARD_PASSCODE` and deploy.
+- **A tile still says "Sample data":** the same log lists which variables are missing.
 - **A tile says "Last updated … ago":** look at **Logs > Functions** in Netlify. A 401 means a wrong key, 403
   means missing permission, 404 a wrong ID, and 429 means Discord asked the board to slow down.
 - **The address changes:** the QR code is a fixed picture, so make a new one:
