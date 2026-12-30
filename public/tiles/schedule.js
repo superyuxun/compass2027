@@ -1,7 +1,7 @@
 import { el } from '../helpers.js'
 import { DAY, dayKey, formatDay, formatTime, startOfDay } from '../time.js'
 
-// Sorts events into what is on now, what is next, later today and the week ahead.
+// Sorts events into what is over, on now, what is next, later today and the week ahead.
 export function splitSchedule(events, now) {
   const today = dayKey(now)
   const started = (e) => Date.parse(e.start) <= now
@@ -9,6 +9,7 @@ export function splitSchedule(events, now) {
   const next = upcoming.filter((e) => Date.parse(e.start) === Date.parse(upcoming[0].start))
   const weekEnd = startOfDay(now) + 8 * DAY
   return {
+    past: events.filter((e) => Date.parse(e.end) <= now && dayKey(e.start) === today),
     now: events
       .filter((e) => started(e) && Date.parse(e.end) > now)
       .sort((a, b) => a.allDay - b.allDay), // all-day events last
@@ -43,9 +44,40 @@ function eventItem(event, now) {
 
 function group(title, events, now, emptyText, style = '') {
   const content = events.length
-    ? el('ul', { class: `events trim ${style}` }, ...events.map((e) => eventItem(e, now)))
+    ? el('ul', { class: `events ${style}` }, ...events.map((e) => eventItem(e, now)))
     : el('p', { class: 'quiet' }, emptyText)
   return [el('h3', {}, title), content]
+}
+
+// One line of the big screen's timetable: time, title, place.
+function row(time, event, extra = '') {
+  return el('li', {},
+    el('p', { class: 'time' }, time),
+    el('p', { class: 'text' }, event.title),
+    el('div', { class: 'quiet' },
+      el('p', { class: 'place' }, event.location),
+      ...(extra ? [el('p', {}, extra)] : [])))
+}
+
+// The big screen shows the day as one timetable with "now" lit up.
+function drawTimetable(box, { past, now, next, later, week }) {
+  const startTime = (e) => (e.allDay ? 'All day' : formatTime(e.start))
+  const coming = [...next, ...later]
+  const nextIsToday = coming.length > 0 && !week.includes(coming[0])
+
+  // On a busy day, the finished events are the first to go.
+  const done = past.map((e) => row(startTime(e), e))
+  for (const item of done) item.classList.add('drop')
+  box.append(el('ul', { class: 'rows past' }, ...done))
+
+  box.append(now.length
+    ? el('ul', { class: 'rows now trim' }, ...now.map((e) =>
+      row('Now', e, e.allDay ? 'all day' : `until ${formatTime(e.end)}`)))
+    : el('p', { class: 'rows nothing' }, 'Nothing on right now.'))
+
+  if (coming.length === 0) box.append(el('p', { class: 'quiet' }, 'Nothing coming up.'))
+  else if (!nextIsToday) box.append(el('h3', {}, `Next, ${formatDay(coming[0].start)}`))
+  box.append(el('ul', { class: 'rows trim' }, ...coming.map((e) => row(startTime(e), e))))
 }
 
 export default {
@@ -55,12 +87,13 @@ export default {
     const { items } = await getData('schedule')
     const now = Date.now()
     const split = splitSchedule(items, now)
+    if (isScreen) return drawTimetable(box, split)
+
     box.append(
       ...group('Now', split.now, now, 'Nothing on right now.', 'main'),
       ...group('Next', split.next, now, 'Nothing coming up.', 'main'),
-      ...group('Later today', split.later, now, 'Nothing else today.', 'optional'),
+      ...group('Later today', split.later, now, 'Nothing else today.'),
     )
-    if (isScreen) return
 
     box.append(el('h3', {}, 'Week ahead'))
     if (split.week.length === 0) box.append(el('p', { class: 'quiet' }, 'Nothing in the week ahead.'))

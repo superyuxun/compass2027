@@ -10,6 +10,7 @@ const REFRESH_MS = 60_000
 const timeout = (ms) => new Promise((_, fail) => setTimeout(() => fail(new Error('Took too long')), ms))
 
 function startTile({ file, place }) {
+  if (isScreen && place === 'phone only') return
   const heading = el('h2')
   const note = el('p', { class: 'note' })
   const body = el('div', { class: 'body' }, 'Loading…')
@@ -58,17 +59,19 @@ function describe(used) {
 
 // The big screen cannot scroll. Lists marked class="trim" lose their last
 // items until everything fits, and say how many are missing. Each list keeps
-// at least one item, unless it is also marked "optional".
+// at least one item. Items marked class="drop" go first, without a note.
 function trimToFit(body) {
   const lists = [...body.querySelectorAll('.trim')].reverse()
   const tooTall = () => body.scrollHeight > body.clientHeight + 1
+  for (const item of body.querySelectorAll('.drop')) {
+    if (tooTall()) item.remove()
+  }
   for (const list of lists) {
     if (!tooTall()) return
     const more = el('p', { class: 'note' })
     list.after(more)
-    const keep = list.classList.contains('optional') ? 0 : 1
     let hidden = 0
-    while (tooTall() && list.children.length > keep) {
+    while (tooTall() && list.children.length > 1) {
       list.lastElementChild.remove()
       hidden += 1
       more.textContent = `+${hidden} more on your phone`

@@ -26,12 +26,15 @@ test('the schedule splits into now, next, later and week at Taipei midnight', ()
     event('tomorrow', '2027-01-06T00:00', '2027-01-06T01:00'),
   ]
   const split = splitSchedule(events, Date.parse('2027-01-05T00:30:00+08:00'))
+  assert.deepEqual(titles(split.past), [])
   assert.deepEqual(titles(split.now), ['late party', 'all day'])
   assert.deepEqual(titles(split.next), ['breakfast', 'also at 8'])
   assert.deepEqual(titles(split.later), ['dinner'])
   assert.deepEqual(titles(split.week), ['tomorrow'])
+  const lunchtime = splitSchedule(events, Date.parse('2027-01-05T12:00:00+08:00'))
+  assert.deepEqual(titles(lunchtime.past), ['breakfast', 'also at 8'])
 })
 
 test('an empty schedule works', () => {
-  assert.deepEqual(splitSchedule([], Date.now()), { now: [], next: [], later: [], week: [] })
+  assert.deepEqual(splitSchedule([], Date.now()), { past: [], now: [], next: [], later: [], week: [] })
 })
