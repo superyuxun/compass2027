@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compass 2027 board: passcode</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/login.js"></script>
+</head>
+<body class="phone">
+  <header class="top"><h1>Compass 2027</h1></header>
+  <main>
+    <form class="tile" id="form" method="post">
+      <label for="passcode">Passcode 通行碼</label>
+      <input id="passcode" type="password" autocomplete="current-password" required autofocus>
+      <button>Open the board</button>
+      <p id="message" role="alert"></p>
+    </form>
+    <p><a href="/change">How to change this board</a></p>
+  </main>
+</body>
+</html>

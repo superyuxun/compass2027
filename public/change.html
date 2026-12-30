@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Change the Compass board</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/change.js"></script>
+</head>
+<body class="phone">
+  <header class="top"><h1>This board is yours. Change it.</h1></header>
+  <main>
+    <section class="tile">
+      <h2>Have an idea?</h2>
+      <p>Post it in <strong>#board-ideas</strong> on Discord. No code needed. Someone may build it with you.</p>
+    </section>
+
+    <section class="tile">
+      <h2>Want to build it?</h2>
+      <ol>
+        <li>
+          <p>Work on a laptop. Send yourself the code link:</p>
+          <p><a id="repo"></a></p>
+          <p>
+            <button id="share" hidden>Send to my laptop</button>
+            <a class="button" id="email">Email it to myself</a>
+            <button id="copy-link">Copy link</button>
+          </p>
+        </li>
+        <li>
+          <p>Open your AI coding tool and paste this:</p>
+          <pre id="prompt"></pre>
+          <p><button id="copy-prompt">Copy prompt</button></p>
+        </li>
+        <li><p>Open a pull request. The README explains how, and you get a preview with sample data.</p></li>
+      </ol>
+      <p id="message" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

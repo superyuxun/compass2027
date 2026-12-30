@@ -1,0 +1,77 @@
+/* Shared by every page. Sizes are in rem, so the big screen only changes one number. */
+:root {
+  --paper: #f4f1ea;
+  --card: #ffffff;
+  --ink: #1d2422;
+  --quiet: #55605c;
+  --accent: #0b5d4e;
+  --warn: #9a3b00;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  line-height: 1.4;
+  overflow-wrap: anywhere; /* long words and links must not break the layout */
+}
+
+ul { list-style: none; padding: 0; }
+ol { padding-left: 1.2rem; }
+a { color: var(--accent); }
+h2 { font-size: 1.1rem; color: var(--accent); overflow-wrap: normal; }
+h3 { font-size: 0.95rem; color: var(--accent); margin-top: 0.9rem; }
+.quiet { color: var(--quiet); font-size: 0.9rem; }
+.note { color: var(--warn); font-size: 0.85rem; }
+.text { white-space: pre-line; }
+.big { font-size: 1.25rem; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.top h1 { font-size: 1.4rem; }
+.tile { background: var(--card); border-radius: 0.6rem; padding: 1rem; }
+.tile > header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.4rem; }
+.tile > header .note { text-align: right; }
+.messages li, .events li { padding: 0.5rem 0; border-top: 1px solid #e4dfd3; }
+.messages li:first-child, .events li:first-child { border-top: 0; }
+.events.main .text { font-size: 1.2rem; font-weight: 600; }
+
+/* Phone and laptop: one column that scrolls */
+.phone { max-width: 42rem; margin: 0 auto; padding: 1rem; }
+.phone main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.8rem; margin-top: 0.8rem; }
+.phone .tile-notices { order: -1; border-left: 0.35rem solid var(--accent); }
+.phone .tile-notices .text { font-size: 1.1rem; }
+summary { padding: 0.6rem 0; cursor: pointer; }
+button, .button {
+  display: inline-block; margin: 0.2rem 0.2rem 0.2rem 0; padding: 0.6rem 0.9rem;
+  border: 0; border-radius: 0.4rem; background: var(--accent); color: white; font: inherit; text-decoration: none;
+}
+input { display: block; width: 100%; margin: 0.4rem 0; padding: 0.6rem; font: inherit; }
+pre { white-space: pre-wrap; background: var(--paper); padding: 0.8rem; margin: 0.4rem 0; font-size: 0.85rem; }
+
+/* Big screen: fills the window exactly and never scrolls */
+html:has(.screen) { font-size: min(1.4vw, 2.5vh); /* about 27px on a 1920x1080 screen */ }
+.screen { height: 100vh; overflow: hidden; padding: 1rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.screen .top { font-size: 1.4rem; }
+.screen main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.screen .columns { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.25fr 0.9fr; gap: 0.7rem; }
+.screen .bottom { height: 10rem; display: grid; grid-template-columns: 1.9fr 1.25fr; gap: 0.7rem; }
+.screen .columns > div { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; min-height: 0; }
+.screen .bottom > div { display: flex; gap: 0.7rem; min-width: 0; min-height: 0; }
+.screen .tile { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 0.7rem 0.9rem; }
+.screen .tile .body { flex: 1; min-height: 0; overflow: hidden; }
+.screen h3 { margin-top: 0.3rem; }
+.screen .events li { padding: 0.2rem 0; }
+.screen .quiet, .screen .note { font-size: 1rem; }
+.screen .text, .screen .place {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.screen .place { -webkit-line-clamp: 1; }
+.screen .tile-notices .text { font-size: 1.35rem; -webkit-line-clamp: 5; }
+.screen .tile-activities .text { -webkit-line-clamp: 4; }
+.screen .tile-corner { background: var(--accent); }
+.screen .tile-corner * { color: white; }
+.screen .tile-corner .body { display: flex; gap: 0.8rem; }
+.screen .tile-corner img { height: 100%; }
