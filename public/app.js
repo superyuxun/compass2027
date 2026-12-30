@@ -40,7 +40,7 @@ function startTile({ file, place }) {
     } catch (error) {
       console.error(`Tile "${file}" failed:`, error)
       heading.textContent ||= file
-      note.textContent = hasContent ? 'Could not update. Trying again.' : ''
+      note.textContent = hasContent ? 'Can’t refresh' : ''
       if (!hasContent) body.textContent = 'This tile is not working right now. The board will keep trying.'
     }
     setTimeout(draw, REFRESH_MS)

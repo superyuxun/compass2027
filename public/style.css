@@ -57,7 +57,7 @@ html:has(.screen) { font-size: min(1.4vw, 2.5vh); /* about 27px on a 1920x1080 s
 .screen .top { font-size: 1.4rem; }
 .screen main { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 0.7rem; }
 .screen .columns { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.25fr 0.9fr; gap: 0.7rem; }
-.screen .bottom { height: 10rem; display: grid; grid-template-columns: 1.9fr 1.25fr; gap: 0.7rem; }
+.screen .bottom { height: 10.5rem; display: grid; grid-template-columns: 1.9fr 1.25fr; gap: 0.7rem; }
 .screen .columns > div { display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; min-height: 0; }
 .screen .bottom > div { display: flex; gap: 0.7rem; min-width: 0; min-height: 0; }
 .screen .tile { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: 0.7rem 0.9rem; }

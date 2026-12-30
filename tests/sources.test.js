@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
+import { createVerify, generateKeyPairSync } from 'node:crypto'
 import { afterEach, test } from 'node:test'
 import { cached } from '../lib/cache.js'
 import { plainText, readMessages } from '../lib/discord.js'
-import { cleanEvents } from '../lib/google-calendar.js'
+import { cleanEvents, readCalendar } from '../lib/google-calendar.js'
 import { decrypt, encrypt } from '../lib/store.js'
 import { accessKeys, setKeys, sourceKeys } from './helpers.js'
 
@@ -71,6 +72,31 @@ test('calendar: private events, descriptions and guests are dropped', () => {
   assert.deepEqual(events.map((e) => e.title), ['Open', 'All day'])
   assert.deepEqual(Object.keys(events[0]).sort(), ['allDay', 'end', 'location', 'start', 'title'])
   assert.equal(events[1].start, '2027-01-05T00:00:00+08:00')
+})
+
+test('calendar: signs in with the key, expands recurring events and reads every page', async () => {
+  const { privateKey, publicKey } = generateKeyPairSync('rsa', {
+    modulusLength: 2048,
+    privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+    publicKeyEncoding: { type: 'spki', format: 'pem' },
+  })
+  setKeys({ ...sourceKeys, GOOGLE_PRIVATE_KEY: privateKey.replaceAll('\n', '\\n') })
+  const item = (summary) => ({ summary, start: { date: '2027-01-05' }, end: { date: '2027-01-06' } })
+  const pages = [{ items: [item('One')], nextPageToken: 'more' }, { items: [item('Two')] }]
+  globalThis.fetch = async (url, options) => {
+    if (url.includes('oauth2')) {
+      const [head, claims, signature] = options.body.get('assertion').split('.')
+      assert.ok(createVerify('RSA-SHA256').update(`${head}.${claims}`).verify(publicKey, signature, 'base64url'))
+      return Response.json({ access_token: 'token' })
+    }
+    const query = new URL(url).searchParams
+    assert.equal(query.get('singleEvents'), 'true')
+    assert.equal(query.get('timeMin'), '2027-01-04T16:00:00.000Z') // midnight in Taipei
+    assert.doesNotMatch(query.get('fields'), /description|attendees/)
+    return Response.json(pages.shift())
+  }
+  const events = await readCalendar(Date.parse('2027-01-05T09:00:00+08:00'))
+  assert.deepEqual(events.map((e) => e.title), ['One', 'Two'])
 })
 
 test('stored data is encrypted', () => {
