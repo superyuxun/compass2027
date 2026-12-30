@@ -12,7 +12,8 @@ step 2 onwards, and each source goes live when its variables are set.
 | `BOARD_PASSCODE` | yes | The shared passcode. Use four or more random words. |
 | `SESSION_SECRET` | yes | Signs the cookies. At least 32 random characters. |
 | `DISCORD_BOT_TOKEN` | yes | The existing bot's token. |
-| `DISCORD_ACTIVITIES_CHANNEL_ID` | no | ID of #activities (a long number). |
+| `DISCORD_ANNOUNCEMENT_CHANNEL_ID` | no | ID of #announcement. It has its own tile. |
+| `DISCORD_ACTIVITIES_CHANNEL_ID` | no | ID of #activities. This and the next two share one feed, and all three are needed. |
 | `DISCORD_MEDIA_CHANNEL_ID` | no | ID of #media. |
 | `DISCORD_RESOURCES_CHANNEL_ID` | no | ID of #resources. |
 | `GOOGLE_SERVICE_ACCOUNT_EMAIL` | no | `client_email` in the key file. |
@@ -70,12 +71,12 @@ of words that are in this repo, such as the project name.
 1. In the [Developer Portal](https://discord.com/developers/applications), open the existing bot's
    application. Under **Bot > Privileged Gateway Intents**, turn on **Message Content Intent**. Without
    it, messages arrive empty and the board says "Open Discord to see this message".
-2. In your server, give the bot's role **View Channel** and **Read Message History** in #activities,
-   #media and #resources. It needs nothing else for this board. All three must be ordinary text or announcement
+2. In your server, give the bot's role **View Channel** and **Read Message History** in #announcement,
+   #activities, #media and #resources. It needs nothing else for this board. All four must be ordinary text or announcement
    channels, not forums.
 3. In Discord, turn on **User Settings > Advanced > Developer Mode**. Then right-click each channel and
    choose **Copy Channel ID**.
-4. Add the three channel IDs and `DISCORD_BOT_TOKEN` in Netlify. Use the token the bot already uses:
+4. Add the four channel IDs and `DISCORD_BOT_TOKEN` in Netlify. Use the token the bot already uses:
    pressing **Reset Token** would disconnect the running bot.
 
 ## 4. Google Calendar
@@ -105,7 +106,7 @@ network. The passcode is needed again after 30 days.
 
 ## Check it worked
 
-- In a private window, `https://board.compassfellowship.app/api/activities` says "Passcode needed".
+- In a private window, `https://board.compassfellowship.app/api/feed` says "Passcode needed".
 - After signing in, no tile says "Sample data".
 - A pull request's preview link says "Sample data".
 - `/change` opens without a passcode, and the QR code on the screen leads there.
@@ -113,7 +114,7 @@ network. The passcode is needed again after 30 days.
 ## Later
 
 - **Sign everyone out:** change `BOARD_PASSCODE` and deploy.
-- **A tile says "Can't refresh":** look at **Logs > Functions** in Netlify. A 401 means a wrong key, 403
+- **A tile says "Last updated … ago":** look at **Logs > Functions** in Netlify. A 401 means a wrong key, 403
   means missing permission, 404 a wrong ID, and 429 means Discord asked the board to slow down.
 - **The address changes:** the QR code is a fixed picture, so make a new one:
 

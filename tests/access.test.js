@@ -37,7 +37,7 @@ test('the right passcode gives a safe cookie that opens the data', async () => {
   assert.equal(response.status, 200)
   const cookie = response.headers.get('set-cookie')
   for (const part of ['HttpOnly', 'Secure', 'SameSite=Lax', 'Max-Age=2592000']) assert.ok(cookie.includes(part), part)
-  const data = await dataFunctions.activities(ask(cookieFrom(response)), deploy('dev'))
+  const data = await dataFunctions.feed(ask(cookieFrom(response)), deploy('dev'))
   assert.equal(data.status, 200)
 })
 
@@ -70,6 +70,6 @@ test('repeated wrong guesses are slowed down, even if the next one is right', as
 
 test('a passcode without a signing secret locks the board instead of opening it', async () => {
   setKeys({ ...sourceKeys, BOARD_PASSCODE: 'test passcode' })
-  assert.equal((await dataFunctions.activities(ask(), deploy('production'))).status, 401)
+  assert.equal((await dataFunctions.feed(ask(), deploy('production'))).status, 401)
   assert.equal((await guess('test passcode', '192.0.2.30')).status, 500)
 })

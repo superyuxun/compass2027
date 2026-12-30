@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createVerify, generateKeyPairSync } from 'node:crypto'
 import { afterEach, test } from 'node:test'
 import { cached } from '../lib/cache.js'
-import { plainText, readMessages } from '../lib/discord.js'
+import { plainText, readFeed, readMessages } from '../lib/discord.js'
 import { cleanEvents, readCalendar } from '../lib/google-calendar.js'
 import { decrypt, encrypt } from '../lib/store.js'
 import { accessKeys, setKeys, sourceKeys } from './helpers.js'
@@ -60,6 +60,18 @@ test('Discord: only a valid channel ID is used, and short rate limits are waited
 
   globalThis.fetch = async () => Response.json({ retry_after: 120 }, { status: 429 })
   await assert.rejects(readMessages('1'.repeat(18), 5), (error) => error.retryAfterMs === 120_000)
+})
+
+test('the Discord feed mixes channels, newest first, with labels', async () => {
+  setKeys(sourceKeys)
+  const message = (content, timestamp) => ({ type: 0, content, author: { username: 'a' }, timestamp })
+  const answers = {
+    ['1'.repeat(18)]: [message('new', '2027-01-03T00:00:00Z'), message('old', '2027-01-01T00:00:00Z')],
+    ['2'.repeat(18)]: [message('middle', '2027-01-02T00:00:00Z')],
+  }
+  globalThis.fetch = async (url) => Response.json(answers[url.match(/\d{18}/)[0]])
+  const feed = await readFeed({ activities: '1'.repeat(18), media: '2'.repeat(18) }, 2)
+  assert.deepEqual(feed.map((m) => [m.channel, m.text]), [['activities', 'new'], ['media', 'middle']])
 })
 
 test('calendar: private events, descriptions and guests are dropped', () => {

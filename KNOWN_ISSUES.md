@@ -49,7 +49,8 @@ organiser privately.
   - **Why it's like this:** it saved setting up a second bot.
   - **Why it matters:** that bot may be allowed to do more than read two channels. If the token leaked from
     the board, someone could do everything the bot can, and replacing it would interrupt the bot.
-  - **Fix:** a separate bot that can only view and read the history of #activities, #media and #resources.
+  - **Fix:** a separate bot that can only view and read the history of #announcement, #activities, #media
+    and #resources.
 - [ ] **Hidden channel names can show.** If a message mentions a private channel or a role, the board shows
       its name.
   - **Why it matters:** the name alone can give something away, such as a surprise. Discord itself would
@@ -93,7 +94,7 @@ organiser privately.
     `public/_headers` blocks other websites.
 - [ ] **Discord forum channels don't work,** only text and announcement channels.
   - **Why it's like this:** forum posts are separate threads, which Discord serves in a different way.
-  - **Fix:** only needed if one of the feeds is a forum. List its threads, then read the first post of each.
+  - **Fix:** only needed if one of the four channels is a forum. List its threads, then read the first post of each.
 - [ ] **Long messages and busy days are cut short on the big screen,** with "+2 more on your phone".
   - **Why it's like this:** nobody can scroll it, and the text has to be readable from across a room.
   - **Why it matters:** people without a phone at hand miss the rest.

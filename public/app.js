@@ -53,7 +53,7 @@ function describe(used) {
   const notes = []
   if (used.some((d) => d.source === 'sample')) notes.push('Sample data')
   const old = used.filter((d) => d.stale)
-  if (old.length) notes.push(`Can’t refresh. From ${timeAgo(Math.min(...old.map((d) => d.updatedAt)))}`)
+  if (old.length) notes.push(`Last updated ${timeAgo(Math.min(...old.map((d) => d.updatedAt)))}`)
   return notes.join(' · ')
 }
 
