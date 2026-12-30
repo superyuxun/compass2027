@@ -60,6 +60,7 @@ function describe(used) {
 // The big screen cannot scroll. Lists marked class="trim" lose their last
 // items until everything fits, and say how many are missing. Each list keeps
 // at least one item. Items marked class="drop" go first, without a note.
+// Then any space left over is used to show more lines of each message.
 function trimToFit(body) {
   const lists = [...body.querySelectorAll('.trim')].reverse()
   const tooTall = () => body.scrollHeight > body.clientHeight + 1
@@ -67,7 +68,7 @@ function trimToFit(body) {
     if (tooTall()) item.remove()
   }
   for (const list of lists) {
-    if (!tooTall()) return
+    if (!tooTall()) break
     const more = el('p', { class: 'note' })
     list.after(more)
     let hidden = 0
@@ -78,6 +79,14 @@ function trimToFit(body) {
     }
     if (hidden === 0) more.remove()
   }
+  for (const text of body.querySelectorAll('.messages .text')) showMoreLines(text, tooTall)
+}
+
+function showMoreLines(text, tooTall) {
+  const isCut = () => text.scrollHeight > text.clientHeight + 1
+  let lines = Number(getComputedStyle(text).webkitLineClamp)
+  while (isCut() && !tooTall()) text.style.webkitLineClamp = ++lines
+  if (tooTall()) text.style.webkitLineClamp = lines - 1
 }
 
 function showClock() {

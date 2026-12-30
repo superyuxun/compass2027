@@ -88,7 +88,7 @@ organiser privately.
   - **Why it's like this:** messages are shown strictly as text, so nobody can sneak in harmful code.
   - **Fix:** find `https://` addresses and make links with `el('a', …)`, never with HTML. This also needs a
     careful change to the rule about untrusted links in CLAUDE.md.
-- [ ] **Pictures, embeds and polls don't show,** and most Discord formatting except bold appears as symbols.
+- [ ] **Pictures and polls don't show,** and most Discord formatting except bold appears as symbols.
   - **Why it matters:** a post in #media shows only as "[2 pictures, see Discord]".
   - **Fix:** start with formatting in `lib/discord.js`. Pictures are harder: their addresses expire, and
     `public/_headers` blocks other websites.

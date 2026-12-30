@@ -62,6 +62,21 @@ test('Discord: only a valid channel ID is used, and short rate limits are waited
   await assert.rejects(readMessages('1'.repeat(18), 5), (error) => error.retryAfterMs === 120_000)
 })
 
+test('text inside embeds is shown, still as plain text', async () => {
+  setKeys(sourceKeys)
+  const base = { type: 0, content: '', author: { username: 'webhook' }, timestamp: '2027-01-01T00:00:00Z' }
+  globalThis.fetch = async () => Response.json([
+    { ...base, embeds: [{ type: 'rich', title: 'An article', description: '**About** [this](https://example.com)\n\n<b>x</b>', fields: [{ name: 'By', value: 'someone' }] }] },
+    { ...base, content: 'https://example.com', embeds: [{ type: 'link', title: 'Preview title', description: 'long preview' }] },
+    base,
+  ])
+  assert.deepEqual((await readMessages('1'.repeat(18), 5)).map((m) => m.text), [
+    'An article\nAbout this\n<b>x</b>\nBy: someone',
+    'https://example.com\nPreview title',
+    '(Open Discord to see this message)',
+  ])
+})
+
 test('the Discord feed mixes channels, newest first, with labels', async () => {
   setKeys(sourceKeys)
   const message = (content, timestamp) => ({ type: 0, content, author: { username: 'a' }, timestamp })
