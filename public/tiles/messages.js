@@ -1,4 +1,4 @@
-// Shared by the notices and activities tiles. Not a tile itself.
+// Shared by the activities, media and resources tiles. Not a tile itself.
 import { el } from '../helpers.js'
 import { formatDateTime } from '../time.js'
 

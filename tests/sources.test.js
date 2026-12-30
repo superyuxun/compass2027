@@ -51,11 +51,12 @@ test('Discord: only a valid channel ID is used, and short rate limits are waited
     Response.json({ retry_after: 0.01 }, { status: 429 }),
     Response.json([
       { type: 0, content: 'Hello', author: { username: 'a' }, timestamp: '2027-01-01T00:00:00Z' },
+      { type: 0, content: '', attachments: [{ content_type: 'image/png' }, { content_type: 'image/jpeg' }], author: { username: 'a' }, timestamp: '2027-01-01T00:00:00Z' },
       { type: 7, content: 'joined', author: { username: 'b' }, timestamp: '2027-01-01T00:00:00Z' },
     ]),
   ]
   globalThis.fetch = async () => answers.shift()
-  assert.deepEqual((await readMessages('1'.repeat(18), 5)).map((m) => m.text), ['Hello'])
+  assert.deepEqual((await readMessages('1'.repeat(18), 5)).map((m) => m.text), ['Hello', '[2 pictures, see Discord]'])
 
   globalThis.fetch = async () => Response.json({ retry_after: 120 }, { status: 429 })
   await assert.rejects(readMessages('1'.repeat(18), 5), (error) => error.retryAfterMs === 120_000)

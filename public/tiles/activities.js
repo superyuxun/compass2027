@@ -5,6 +5,6 @@ export default {
 
   async draw(box, { getData }) {
     const { items } = await getData('activities')
-    box.append(messageList(items, 'No activities posted yet.'))
+    box.append(messageList(items, 'Nothing in #activities yet.'))
   },
 }

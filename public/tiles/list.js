@@ -4,8 +4,9 @@
 //        ('small' is the bottom row; use it for new tiles). Phones show every tile.
 export const tiles = [
   { file: 'schedule', place: 'left' },
-  { file: 'notices', place: 'right' },
-  { file: 'activities', place: 'small' },
+  { file: 'activities', place: 'right' },
+  { file: 'media', place: 'right' },
+  { file: 'resources', place: 'small' },
   { file: 'links', place: 'phone only' },
   { file: 'example', place: 'small' },
   { file: 'corner', place: 'corner' },

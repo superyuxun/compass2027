@@ -34,7 +34,7 @@ Try the hard cases by adding one of these to either address:
 If your tile breaks, only its own box shows an error.
 
 - Make things with `el()` from `helpers.js`. It adds text safely.
-- Get board data with `await tools.getData('schedule')` (or `'notices'`, `'activities'`).
+- Get board data with `await tools.getData('schedule')` (or `'activities'`, `'media'`, `'resources'`).
 - Style it in `public/style.css` using the class `.tile-my-tile`.
 - Browsers block other websites here, for safety. To fetch from one, or show its pictures, add its
   address to `public/_headers`.
@@ -66,7 +66,7 @@ The board shows your commit message and your git name. Both are public. To use a
 | --- | --- |
 | `public/` | pages, styles, links |
 | `public/tiles/` | one file per tile, and `list.js` |
-| `netlify/functions/` | one small file per address, such as `/api/notices` |
+| `netlify/functions/` | one small file per address, such as `/api/activities` |
 | `lib/` | passcode, caching, Discord, Google Calendar, sample data |
 | `tests/` | run with `npm test` |
 

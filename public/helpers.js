@@ -11,7 +11,7 @@ export function el(tag, attributes = {}, ...children) {
 
 const lastGood = {}
 
-// getData('notices') returns { items, source, updatedAt, stale }.
+// getData('activities') returns { items, source, updatedAt, stale }.
 // If the network fails, it returns the last good answer marked as stale.
 export async function getData(name) {
   // Pass ?sample=long (and so on) through, so hard cases can be tried on any page.
